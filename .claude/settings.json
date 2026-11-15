@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Windsor_ai__execute_action",
+      "mcp__Windsor_ai__get_data",
+      "mcp__antwork__get_performance",
+      "mcp__antwork__list_posts"
+    ]
+  }
+}
