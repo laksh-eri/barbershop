@@ -36,6 +36,9 @@ GRADES = {
     # Очень ярко, без виньетки (края кадра не затемняются)
     "vivid_clean": "eq=contrast=1.12:saturation=1.75:gamma=1.10:brightness=0.03,vibrance=intensity=0.45,"
                    "colorbalance=rs=0.03:bs=0.05:rh=0.05:bh=0.03,unsharp=5:5:0.8",
+    # Ярко, но мягче: меньше насыщенность и резкость, чтобы не вылезали артефакты сжатия
+    "vivid_hq": "eq=contrast=1.08:saturation=1.4:gamma=1.06:brightness=0.02,vibrance=intensity=0.3,"
+                "colorbalance=rs=0.02:bs=0.04:rh=0.04:bh=0.02,unsharp=3:3:0.35",
     # Очень ярко для тёмных экшен-сцен: сильнее подняты тени
     "vivid_action": "eq=contrast=1.12:saturation=1.8:gamma=1.32:brightness=0.04,vibrance=intensity=0.5,"
                     "colorbalance=rs=-0.03:bs=0.07:rh=0.08:bh=-0.03,unsharp=5:5:0.9,vignette=angle=PI/6",
@@ -142,6 +145,9 @@ def build(cfg):
         if slow != 1.0:
             chain.append("minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:vsbmc=1")
             chain.append(f"setpts={slow}*PTS")
+        if cfg.get("denoise"):
+            # лёгкое шумоподавление до масштабирования: сглаживает блоки сжатия исходника
+            chain.append(f"hqdn3d={cfg['denoise']}")
         chain.append("fps=30")
         if mode in ("crop", "full"):
             chain.append(f"scale={W}:{H}:flags=lanczos")
